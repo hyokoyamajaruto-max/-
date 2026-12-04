@@ -1,0 +1,6 @@
+{
+  "name": "星屑のアーク：軌道防衛戦",
+  "description": "PCとタッチパネルの両方で快適に遊べる、AIプロキシ＆紹介ムービー搭載の60fps軌道防衛アクションゲーム",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

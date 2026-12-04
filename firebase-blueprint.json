@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private player profile and personal best telemetry stored per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Pilot callsign displayed in-game",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified account email (private to owner)",
+          "maxLength": 160
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Highest achieved score"
+        },
+        "highestWave": {
+          "type": "integer",
+          "description": "Highest reached orbital wave"
+        },
+        "totalKills": {
+          "type": "integer",
+          "description": "Cumulative enemies destroyed"
+        },
+        "preferredWeapon": {
+          "type": "string",
+          "enum": ["plasma", "scatter", "homing"],
+          "description": "Equipped weapon module ID"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "bestScore",
+        "highestWave",
+        "totalKills",
+        "preferredWeapon",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public orbital defense run record without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Author Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "pilotName": {
+          "type": "string",
+          "description": "Public pilot callsign",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "score": {
+          "type": "integer",
+          "description": "Run final score"
+        },
+        "wave": {
+          "type": "integer",
+          "description": "Wave reached in run"
+        },
+        "kills": {
+          "type": "integer",
+          "description": "Enemies defeated in run"
+        },
+        "weaponId": {
+          "type": "string",
+          "enum": ["plasma", "scatter", "homing"],
+          "description": "Primary weapon used"
+        },
+        "deviceMode": {
+          "type": "string",
+          "enum": ["pc", "touch", "hybrid"],
+          "description": "Control mode used during run"
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Flag allowing public leaderboard listing"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "pilotName",
+        "score",
+        "wave",
+        "kills",
+        "weaponId",
+        "deviceMode",
+        "isPublic",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated player profile and private PII"
+    },
+    "/leaderboard/{entryId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Publicly listable high-score records without PII"
+    }
+  }
+}
